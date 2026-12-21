@@ -49,8 +49,6 @@ Filename: "{app}\Sonium.exe"; Parameters: "--quit"; RunOnceId: "Quit"; Flags: sk
 [UninstallDelete]
 ; The settings stay, the copies of the program icons go
 Type: filesandordirs; Name: "{localappdata}\ium\sonium\icons"
-Type: files; Name: "{localappdata}\ium\modules\sonium.json"
-Type: filesandordirs; Name: "{localappdata}\ium\packs\sonium"
 Type: filesandordirs; Name: "{app}\_internal"
 
 [Code]
@@ -69,9 +67,19 @@ begin
 end;
 
 procedure CurUninstallStepChanged(Step: TUninstallStep);
+var
+  Packs: String;
 begin
   if Step = usPostUninstall then
+  begin
     RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'Sonium');
+    Packs := ExpandConstant('{localappdata}\ium\packs\sonium');
+    if not FileExists(Packs + '\host.txt') then  // with it the module belongs to Corium, which goes on running it
+    begin
+      DelTree(Packs, True, True, True);
+      DeleteFile(ExpandConstant('{localappdata}\ium\modules\sonium.json'));
+    end;
+  end;
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
