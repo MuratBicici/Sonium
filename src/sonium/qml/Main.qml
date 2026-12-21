@@ -46,7 +46,7 @@ Item {
     Rectangle {
         id: card
         objectName: "card"
-        width: 340; height: Math.min(root.height - 16, (root.panel ? settingsPage.height : body.height) + 28)
+        width: 340; height: Math.min(root.height - 16, (root.panel ? settingsPage.wanted : body.height) + 28)
         Behavior on height { enabled: root.arrival === 1; NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
         x: Math.max(8, Math.min(root.width - width - 8, root.pointX - width / 2))
         y: root.fromBottom ? root.height - height - 8 + (1 - root.shown) * 30 : 8 - (1 - root.shown) * 30
@@ -151,17 +151,19 @@ Item {
             Text { anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 8 } text: "\uE70D"; color: root.c.accent; font { family: root.iconFont; pixelSize: 12 } }
         }
 
-        Column {  // ---------- settings ----------
+        SettingsPage {  // ---------- settings ----------
             id: settingsPage
-            x: 14; y: 14; width: parent.width - 28; spacing: 14
+            objectName: "settingsPage"
+            x: 14; y: 14; width: parent.width - 28; height: parent.height - 28; titleSize: 17; spacing: 12; settingsCorner: 16
             visible: opacity > 0; opacity: root.panel ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 160 } }
-            Item {
-                width: parent.width; height: 30
-                Pill { objectName: "backButton"; icon: "back"; implicitHeight: 28; anchors.verticalCenter: parent.verticalCenter; onClicked: { root.panel = ""; root.forceActiveFocus() } }
-                Label { x: 40; anchors.verticalCenter: parent.verticalCenter; text: root.t.settings; font { pixelSize: 17; weight: Font.Bold } }
+            onBack: { root.panel = ""; root.forceActiveFocus() }
+            backButton: Pill { icon: "back"; implicitHeight: 28; onClicked: settingsPage.back() }
+            SettingsGroup {
+                title: root.t.volume
+                SettingChoice { key: "wheel"; text: root.t.wheel; options: [1, 2, 5].map(n => ({ id: n, name: n + "" })) }
+                SettingSwitch { key: "system_sounds"; text: root.t.show_system_sounds }
             }
-            GeneralSettings { width: parent.width }
         }
     }
     focus: true

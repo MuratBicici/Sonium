@@ -7,5 +7,7 @@
   "apps": "Apps",
   "muted": "Muted",
   "no_device": "No output device found",
-  "system_sounds": "System sounds"
+  "system_sounds": "System sounds",
+  "wheel": "Points per wheel step",
+  "show_system_sounds": "List Windows' own sounds"
 }

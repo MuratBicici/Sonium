@@ -2,7 +2,7 @@ import QtQuick
 import Ium
 
 // Sonium's bar piece: a speaker and a thin ring that is the main volume, as the author's YASB bar had it. Crossed out while
-// muted. A click opens Sonium under it, a right click mutes, the wheel turns the volume two points a step.
+// muted. A click opens Sonium under it, a right click mutes, the wheel turns the volume.
 Item {
     id: button
     objectName: "soniumVolume"

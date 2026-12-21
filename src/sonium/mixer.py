@@ -187,6 +187,7 @@ class Mixer(QObject):
     def __init__(self, folder: Path, i18n, make=None, picture=None) -> None:
         super().__init__()
         self.i18n = i18n
+        self.step, self.system_sounds = 2, True  # the user's choice, set by the module
         self.apps = Rows(("key", "name", "icon", "exe", "volume", "muted", "system"))
         self._master = {"volume": -1, "muted": False}
         self._devices: list = []
@@ -223,6 +224,8 @@ class Mixer(QObject):
             rows = []
             for app in value:
                 system = app["key"] == "system"
+                if system and not self.system_sounds:
+                    continue
                 old = next((r for r in self.apps.rows if r["key"] == app["key"]), None)
                 held = old is not None and not self._fresh(app["key"])
                 rows.append({"key": app["key"], "name": self.i18n.text("system_sounds") if system else program_name(app["exe"]),
@@ -273,9 +276,9 @@ class Mixer(QObject):
     # --- for Python: the window, Questium ---
     @Slot(int)
     def nudge(self, steps: int) -> None:
-        """The bar's wheel: two points a step, as Windows' volume keys."""
+        """The bar's wheel: `step` points a notch; two, as Windows' volume keys do, unless the user chose otherwise."""
         if self._master.get("volume", -1) >= 0:
-            self.setVolume("master", self._master["volume"] + 2 * steps)
+            self.setVolume("master", self._master["volume"] + self.step * steps)
 
     def volume(self) -> int:
         return int(self._master.get("volume", -1))

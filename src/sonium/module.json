@@ -1,8 +1,10 @@
 {
   "id": "sonium",
   "name": "Sonium",
-  "version": "0.1.0",
-  "engine": "0.2.2",
+  "version": "0.2.0",
+  "engine": "0.3.0",
+  "update": "MuratBicici/Sonium",
+  "needs": ["comtypes"],
   "icon": "icon.png",
   "summary": {"en": "Sound: the main volume, the outputs and every app's own volume", "tr": "Ses: ana ses, çıkış aygıtları ve her uygulamanın kendi sesi"},
   "commands": ["show", "settings"],

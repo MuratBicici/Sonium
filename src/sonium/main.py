@@ -25,11 +25,16 @@ def place(anchor: QRect, screen: QRect) -> tuple[QRect, dict]:
 
 
 class Sonium(Module):
-    defaults: ClassVar[dict] = {"shortcut": "ctrl+alt+s"}
+    defaults: ClassVar[dict] = {"shortcut": "ctrl+alt+s", "wheel": 2, "system_sounds": True}
 
     def __init__(self, qt, manifest=None, folder=HERE, host=None, mixer=None) -> None:
         super().__init__(qt, manifest or Manifest.load(HERE / "module.json"), folder, host=host)
         self.mixer = mixer or Mixer(module_root(self.manifest.id), self.i18n)
+        self.settings.changed.connect(lambda _key: self._options())
+        self._options()
+
+    def _options(self) -> None:
+        self.mixer.step, self.mixer.system_sounds = self.settings.get("wheel"), self.settings.get("system_sounds")
 
     def context(self):
         return {"mixer": self.mixer, "sonium": self}

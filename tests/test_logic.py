@@ -68,6 +68,10 @@ def test_the_mixer_reads_and_sets(qt, tmp_path):
     sound.main["volume"] = 70  # the keyboard's volume keys: the ring follows within a fifth of a second
     mixer._held.clear()
     assert wait(qt, lambda: mixer.volume() == 70)
+    mixer.step, mixer.system_sounds = 5, False  # the settings
+    mixer.nudge(1)
+    assert mixer.volume() == 75
+    assert wait(qt, lambda: [r["name"] for r in mixer.apps.rows] == ["Chrome", "Spotify"])
     mixer.watch(False)
     mixer.stop()
 

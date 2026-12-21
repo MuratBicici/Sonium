@@ -109,6 +109,6 @@ Rectangle {
         onPositionChanged: e => { if (pressed && (dragging || Math.abs(e.x - startX) > 4)) { dragging = true; slider.put(slider.fromX(e.x)) } }
         onReleased: { if (onIcon && !dragging) slider.iconPressed(); dragging = false }
         onCanceled: dragging = false
-        onWheel: e => { if (slider.wheel) slider.put(slider.target + (e.angleDelta.y > 0 ? 2 : -2)); else e.accepted = false }
+        onWheel: e => { if (slider.wheel) slider.put(slider.target + (e.angleDelta.y > 0 ? 1 : -1) * settings.values.wheel); else e.accepted = false }
     }
 }

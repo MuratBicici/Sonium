@@ -7,5 +7,7 @@
   "apps": "Uygulamalar",
   "muted": "Sessiz",
   "no_device": "Ses aygıtı bulunamadı",
-  "system_sounds": "Sistem sesleri"
+  "system_sounds": "Sistem sesleri",
+  "wheel": "Tekerlek adımı",
+  "show_system_sounds": "Windows'un kendi seslerini listele"
 }
