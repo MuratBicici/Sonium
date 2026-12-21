@@ -1,0 +1,11 @@
+{
+  "id": "sonium",
+  "name": "Sonium",
+  "version": "0.1.0",
+  "engine": "0.2.2",
+  "icon": "icon.png",
+  "summary": {"en": "Sound: the main volume, the outputs and every app's own volume", "tr": "Ses: ana ses, çıkış aygıtları ve her uygulamanın kendi sesi"},
+  "commands": ["show", "settings"],
+  "entry": "sonium.main:Sonium",
+  "bar": [{"id": "volume", "qml": "qml/BarButton.qml", "capsule": "right", "order": 25}]
+}

@@ -1,0 +1,11 @@
+{
+  "_name": "English",
+  "tray_open": "Open",
+  "volume": "Sound",
+  "main": "Volume",
+  "output": "Output",
+  "apps": "Apps",
+  "muted": "Muted",
+  "no_device": "No output device found",
+  "system_sounds": "System sounds"
+}

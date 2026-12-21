@@ -1,0 +1,11 @@
+{
+  "_name": "Türkçe",
+  "tray_open": "Aç",
+  "volume": "Ses",
+  "main": "Ana ses",
+  "output": "Çıkış",
+  "apps": "Uygulamalar",
+  "muted": "Sessiz",
+  "no_device": "Ses aygıtı bulunamadı",
+  "system_sounds": "Sistem sesleri"
+}
