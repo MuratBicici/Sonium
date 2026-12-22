@@ -16,6 +16,12 @@ Windows' own volume flyout stays as it is.
 Open it with Ctrl+Alt+S, from its tray icon, or with `sonium --show`. With Questium in the same Corium, "ses 40" sets the
 volume and "sessiz" mutes.
 
+## Installing it
+
+Windows 10 (1809) or later, 64-bit. With [Corium](https://github.com/MuratBicici/Corium), add Sonium from Corium's list; that is the smallest download.
+On its own: download `Sonium-<version>-setup.exe` from the latest release and open it; no administrator rights are needed.
+The files are not signed, so Windows may say that it does not know the publisher. The portable zip runs from any folder and keeps its data there.
+
 ## Settings and updates
 
 How far one turn of the wheel goes, and whether Windows' own sounds are in the list. Alone, the settings also hold the shortcut, the language, the look of the ium family (dark or light, the wallpaper's colours or your
