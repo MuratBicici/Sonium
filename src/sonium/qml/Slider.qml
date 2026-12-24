@@ -1,4 +1,5 @@
 import QtQuick
+import Ium
 
 // A volume slider that fills from the left. What is shown follows the value like a spring; the sound playing moves as a
 // brighter band inside the fill. A click on the icon mutes.
@@ -86,15 +87,16 @@ Rectangle {
             x: (inside ? fill.width : words.width) - 16 - width
             Behavior on x { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
             anchors.verticalCenter: parent.verticalCenter
-            text: slider.value < 0 ? "–" : slider.muted ? slider.mutedWord : Math.round(slider.shown) + "%"; color: words.ink
+            text: slider.value < 0 ? "–" : slider.muted ? slider.mutedWord : i18n.t.percent.replace("{value}", Math.round(slider.shown)); color: words.ink
             font { family: "Segoe UI Variable"; pixelSize: 13; weight: Font.DemiBold }
         }
     }
-    Words { ink: slider.c.text }
+    // Light letters only outside the fill, dark ones only on it: one under the other would shine through at the edges and while fading
+    Item { x: fill.width; width: slider.width - x; height: parent.height; clip: true; Words { x: -parent.x; ink: slider.c.text } }
     Item { width: fill.width; height: parent.height; clip: true; Words { ink: slider.muted || slider.shown < 0.5 ? slider.c.text : slider.c.base } }
-    Image {
+    Crisp {
         x: (slider.height + 4 - width) / 2; anchors.verticalCenter: parent.verticalCenter
-        width: slider.iconSize; height: width; source: slider.picture; sourceSize: Qt.size(64, 64); mipmap: true
+        size: slider.iconSize; source: slider.picture
         opacity: slider.muted ? 0.4 : 1
         Behavior on opacity { NumberAnimation { duration: 160 } }
     }

@@ -54,7 +54,7 @@ Item {
         transformOrigin: root.fromBottom ? Item.Bottom : Item.Top
         radius: 26; border { width: 1; color: root.c.border }
         gradient: Gradient {
-            GradientStop { position: 0; color: Qt.tint(root.c.base, root.faded(root.c.accent, 0.12)) }
+            GradientStop { position: 0; color: Qt.tint(root.c.base, root.faded(root.c.accent, theme.light ? 0.035 : 0.12)) }
             GradientStop { position: 0.6; color: root.c.base }
         }
         MouseArea { anchors.fill: parent }
@@ -62,7 +62,8 @@ Item {
             id: scroller
             readonly property bool long: contentHeight > height + 1
             anchors { fill: parent; margins: 14 }
-            visible: !root.panel
+            opacity: root.panel ? 0 : 1; visible: opacity > 0; enabled: !root.panel
+            Behavior on opacity { NumberAnimation { duration: 160 } }
             contentHeight: body.height; clip: long; boundsBehavior: Flickable.StopAtBounds; acceptedButtons: Qt.NoButton
             Column {
                 id: body
@@ -80,7 +81,7 @@ Item {
                     heard: root.heard.master || 0
                     onMoved: v => mixer.setVolume("master", v)
                     onIconPressed: mixer.setMuted("master", !root.master.muted)
-                    transform: Translate { y: root.late(0) * 22 }
+                    opacity: (root.master.volume >= 0 ? 1 : 0.45) * (1 - root.late(0)); transform: Translate { y: root.late(0) * 22 }
                 }
 
                 Item { width: 1; height: 1 }
@@ -138,11 +139,12 @@ Item {
                         heard: root.heard[key] || 0
                         onMoved: v => mixer.setVolume(key, v)
                         onIconPressed: mixer.setMuted(key, !model.muted)
-                        transform: Translate { y: root.late(3.4 + app.index * 0.6) * 22 }
+                        opacity: (model.volume >= 0 ? 1 : 0.45) * (1 - root.late(3.4 + app.index * 0.6)); transform: Translate { y: root.late(3.4 + app.index * 0.6) * 13 }
                     }
                 }
             }
         }
+        Edges { flick: scroller; fades: false }
         Rectangle {  // more below
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 1 }
             height: 64; radius: 25; opacity: !root.panel && scroller.long && !scroller.atYEnd ? 1 : 0; visible: opacity > 0

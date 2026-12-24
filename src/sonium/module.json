@@ -1,8 +1,8 @@
 {
   "id": "sonium",
   "name": "Sonium",
-  "version": "0.2.0",
-  "engine": "0.3.3",
+  "version": "0.2.1",
+  "engine": "0.3.4",
   "update": "MuratBicici/Sonium",
   "needs": ["comtypes"],
   "icon": "icon.png",

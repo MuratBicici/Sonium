@@ -12,41 +12,30 @@ Item {
     readonly property string path: "M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z" + (muted ? " M16 9.5 L21 14.5 M21 9.5 L16 14.5" : " M15.5 9.2 A4 4 0 0 1 15.5 14.8 M18.2 6.8 A7.5 7.5 0 0 1 18.2 17.2")
     property real shownVolume: Math.max(0, master.volume)
     Behavior on shownVolume { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
-    onShownVolumeChanged: ring.requestPaint()
-    onMutedChanged: ring.requestPaint()
-    Connections { target: theme; function onChanged() { ring.requestPaint() } }
     implicitWidth: 3 + 17 + 4 + 18 + 5  // ink 6 px in from either edge, as in the pieces beside it
     height: bar.height
     HoverHandler { id: hover }
-    Image {
+    Crisp {
         id: glyph
         x: 3; anchors.verticalCenter: parent.verticalCenter
-        width: 17; height: 17
-        sourceSize: Qt.size(Math.ceil(17 * Screen.devicePixelRatio), Math.ceil(17 * Screen.devicePixelRatio))
+        size: 17
         source: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="' + button.path
             + '" fill="none" stroke="' + String(Qt.rgba(button.ink.r, button.ink.g, button.ink.b, 1)) + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
         scale: mouse.pressed ? 0.88 : 1
         Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
     }
-    Canvas {  // drawn at the screen's own pixels: Canvas is blurry at 150 % otherwise
+    Crisp {  // the volume, the size of Vitalium's rings
         id: ring
         objectName: "ring"
-        readonly property real ratio: Screen.devicePixelRatio
+        readonly property color ground: theme.colors.text
+        readonly property color part: button.muted ? theme.colors.muted : theme.colors.text
+        readonly property real round: 2 * Math.PI * 8.5
         x: glyph.x + glyph.width + 4; anchors.verticalCenter: parent.verticalCenter
-        width: 18 * ratio; height: 18 * ratio
-        scale: 1 / ratio; transformOrigin: Item.Left
-        onPaint: {
-            const c = getContext("2d"), r = 6.375, middle = 9, part = button.shownVolume / 100  // the size of Vitalium's rings
-            c.reset(); c.scale(ratio, ratio); c.lineWidth = 2.55; c.lineCap = "round"
-            const text = Qt.color(theme.colors.text)  // the theme's colours come as text: made colours here, or they draw black
-            c.strokeStyle = Qt.rgba(text.r, text.g, text.b, 0.28)
-            c.beginPath(); c.arc(middle, middle, r, 0, 2 * Math.PI); c.stroke()
-            if (part > 0.004) {
-                const ink = Qt.color(button.muted ? theme.colors.muted : theme.colors.text)
-                c.strokeStyle = Qt.rgba(ink.r, ink.g, ink.b, 1)
-                c.beginPath(); c.arc(middle, middle, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * part); c.stroke()
-            }
-        }
+        size: 18
+        source: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
+            + '<circle cx="12" cy="12" r="8.5" fill="none" stroke="' + ground + '" stroke-opacity="0.28" stroke-width="3.4"/>'
+            + (button.shownVolume < 0.5 ? "" : '<circle cx="12" cy="12" r="8.5" fill="none" stroke="' + part + '" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="'
+                + (round * Math.round(button.shownVolume) / 100).toFixed(2) + " " + round.toFixed(2) + '" transform="rotate(-90 12 12)"/>') + "</svg>")
     }
     MouseArea {
         id: mouse

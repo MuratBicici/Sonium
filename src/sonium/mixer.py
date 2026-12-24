@@ -92,7 +92,7 @@ class Worker(threading.Thread):
             from .windows import com
 
             com()
-        sound, failed = None, ""
+        sound, failed, failures = None, "", 0
         read_devices = read_apps = 0.0
         while not self._stopped:
             try:
@@ -119,7 +119,7 @@ class Worker(threading.Thread):
                     self.publish("apps", sound.apps())
                 if watching:
                     self.publish("levels", sound.levels())
-                failed = ""
+                failed, failures = "", 0
                 self._wake.wait(0.033 if watching else 0.2)
                 self._wake.clear()
             except Exception as error:  # noqa: BLE001  (a device pulled out just then: start again with the next one)
@@ -127,6 +127,11 @@ class Worker(threading.Thread):
                     failed = str(error)
                     log.warning("The sound could not be read: %s: %s", type(error).__name__, error)
                 sound = None
+                failures += 1
+                if failures == 2:  # not a device changing over: nothing to show, rather than what was true before
+                    self.publish("master", {"volume": -1, "muted": False})
+                    self.publish("devices", ([], ""))
+                    self.publish("apps", [])
                 self._wake.wait(1)
                 self._wake.clear()
 
