@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sonium"
-version = "0.2.1"
+version = "0.2.2"
 description = "Sound: the main volume, the outputs and every app's own volume"
 readme = "README.md"
 license = "MIT"
